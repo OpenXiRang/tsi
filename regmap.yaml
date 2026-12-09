@@ -1,0 +1,45 @@
+ip: tsi
+contract: { aw: 8, dw: 32 }
+base: 0x1004C000
+size: 0x100
+regs:
+  - name: ctrl
+    offset: 0x00
+    desc: Control ([0] enable, [1] irq_en)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 1 }]
+  - name: rx_hdr
+    offset: 0x04
+    desc: Frame header ([0] write, [7:4] beat_count_1_based)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 16 }]
+  - name: rx_data
+    offset: 0x08
+    desc: 32-bit TSI payload beat word
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: rx_crc
+    offset: 0x0C
+    desc: Expected 32-bit CRC-32 trailer word
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: cmd
+    offset: 0x10
+    desc: Command (1=commit_frame, 2=compute_crc_only)
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: crc_out
+    offset: 0x14
+    desc: Computed CRC-32 over rx_data
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: sts
+    offset: 0x18
+    desc: Status ([0] done, [1] crc_err, [2] len_err, [11:4] committed_beats, [19:12] rx_commit_cnt)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]

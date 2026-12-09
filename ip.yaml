@@ -1,0 +1,59 @@
+name: tsi
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang:
+- bsv
+- bh
+identity:
+  slug: tsi-xirang-bsv
+  display_name: Tethered Serial Interface Controller
+  summary: TestchipIP TSI host-target frame serializer/checker with Gf2 CRC-32 and beat bounds in BSV and BH.
+  category: interface
+  subcategories:
+  - tsi
+  - chipyard
+  ip_family: tsi
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  maxBeats:
+    type: int
+    default: 8
+    range: [4, 16]
+features:
+  crcCheck:
+    type: bool
+    default: true
+    desc: Enforce GF(2) CRC-32 check before committing received frames
+test:
+  unused:
+  - cmd_wr
+  - cmd_wr_val
+  extra:
+  - maxBeats: 4
+    crcCheck: false
+  - maxBeats: 16
+    crcCheck: true
+emit:
+- kind: bsv
+  package: Tsi
+  module: mkTsi
+  config_type: TsiCfg
+  interface: TsiIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
